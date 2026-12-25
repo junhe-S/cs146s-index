@@ -22,8 +22,25 @@ movement in the field legible at a glance.
 | [`syllabus/fall2025.md`](syllabus/fall2025.md) | Fall 2025 schedule, including the per-week assignment repos |
 | [`reading-list.md`](reading-list.md) | All 76 assigned readings from both offerings, as links to the originals |
 | [`materials.md`](materials.md) | Direct links to the published slide decks, prompt/skill folders and transcripts |
-| [`tools/parse.py`](tools/parse.py) | The extractor, so anyone can regenerate the above |
+| `slides/` | The 14 published lecture decks, exported as PDF |
+| `transcripts/` | The 3 published lecture transcripts |
+| `prompts/` | Six Claude Code internals captured in the Week 1 harness teardown |
+| `skills/` | The RePPIT workflow as six agent skills, from Week 2 |
+| `code/` | `coding_agent_from_scratch.py` — the 192-line agent built in Week 1 |
+| [`tools/parse.py`](tools/parse.py) | The schedule extractor, so anyone can regenerate the Markdown |
+| `tools/drive_walk.py` | Scraper for the course's public Drive folders |
 | `tools/schedule-*.js` | The raw schedule object literals the extractor reads |
+
+### The Week 1 teardown, in particular
+
+`prompts/` is the most interesting thing the course has published. In the Week 1 Thursday
+lecture the class ran Claude Code through an intercepting proxy and read the resulting
+request payloads: `system_prompt.md`, `tool_list.md` (~40 built-in tools), plus the
+`subagent_prompt`, `plan_mode`, `compaction` and config-file material that the harness
+injects. The accompanying transcript walks through it block by block, and the lecture's
+framing is worth keeping: everything in a tool's definition — name, description, argument
+types, docstring — is injected into the context window on every request, which is why
+loading too many MCP servers degrades the agent.
 
 ## Course at a glance
 
